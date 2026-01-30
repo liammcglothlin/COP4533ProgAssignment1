@@ -1,0 +1,208 @@
+# Hospital–Student Stable Matching  
+Gale–Shapley Algorithm Implementation
+
+---
+
+## Authors
+- Liam McGlothlin — UFID: __________  
+- Partner Name — UFID: __________  
+
+---
+
+## Description
+
+This project implements the **hospital-proposing Gale–Shapley deferred acceptance algorithm** for the hospital–student stable matching problem.
+
+The submission includes:
+
+- A matching engine that computes a stable matching
+- A verifier that checks validity and stability of a proposed matching
+- Example input and output files
+- A scalability experiment measuring runtime growth as problem size increases
+
+
+Input Format
+
+The input describes a one-to-one matching market with complete strict rankings.
+
+
+n
+< n hospital preference lists >
+< n student preference lists >
+
+
+### Example (`example.in`)
+```
+3
+1 2 3
+2 1 3
+3 1 2
+2 1 3
+1 2 3
+3 1 2
+```
+
+---
+
+## Output Format (Matcher)
+
+The matcher outputs exactly `n` lines:
+
+
+### Example (`example.out`)
+```
+1 2
+2 3
+3 1
+```
+
+---
+
+## Running the Matcher
+
+From the project root directory:
+
+### PowerShell
+powershell
+python src\matcher.py 
+
+
+### Command Prompt / Git Bash / Linux
+bash
+python src/matcher.py 
+
+
+## Running the Verifier
+
+The verifier checks:
+
+1. **Validity**
+   - Each hospital matched exactly once
+   - Each student matched exactly once
+   - No duplicates or missing participants
+
+2. **Stability**
+   - No blocking pair (h, s) such that:
+     - hospital h prefers s over its assigned student, and
+     - student s prefers h over its assigned hospital
+
+### Command
+bash
+python src/verifier.py data/example.in data/example.out
+
+
+### Output
+
+VALID STABLE
+
+
+If a problem is found, the verifier outputs either:
+
+
+INVALID: <reason>
+
+
+or
+
+
+UNSTABLE: blocking pair exists (hospital h, student s)
+
+
+
+
+## Task C: Scalability Analysis
+
+### Method
+
+Runtime was measured for both:
+
+- the **Gale–Shapley matcher**
+- the **verifier**
+
+For each value:
+
+```
+n = 1, 2, 4, 8, 16, 32, 64, 128, 256, 512
+```
+
+Random complete preference lists were generated.
+
+For each `n`:
+1. The matcher runtime was measured.
+2. The produced matching was verified.
+3. Runtime was recorded using `time.perf_counter()`.
+
+---
+
+### Runtime Results (seconds)
+
+| n | Matcher | Verifier |
+|---:|---:|---:|
+| 1 | 0.000129 | 0.000030 |
+| 2 | 0.000013 | 0.000016 |
+| 4 | 0.000020 | 0.000026 |
+| 8 | 0.000026 | 0.000049 |
+| 16 | 0.000066 | 0.000147 |
+| 32 | 0.000211 | 0.000373 |
+| 64 | 0.000250 | 0.000579 |
+| 128 | 0.001342 | 0.003596 |
+| 256 | 0.002608 | 0.007649 |
+| 512 | 0.021783 | 0.068112 |
+
+---
+
+### Graphs
+
+The following graphs were generated:
+
+- `matcher_runtime.png`
+- `verifier_runtime.png`
+
+Each graph plots runtime (seconds) versus problem size `n`.
+
+---
+
+### Observed Trend
+
+Both the matcher and verifier exhibit approximately quadratic growth.
+
+As n doubles, the running time increases by roughly a factor of four, consistent with the theoretical worst-case complexity:
+
+O(n²)
+
+The verifier is consistently slower for large n due to the cost of checking all possible blocking pairs.
+
+---
+
+## Reproducing Task C
+
+From the project root directory:
+
+powershell
+python src/scale_test.py
+
+
+This prints runtime measurements and generates the runtime graphs.
+
+---
+
+## Assumptions
+
+- Preference lists are complete and strictly ranked
+- Hospitals and students are labeled `1..n`
+- Matching is one-to-one
+- Input files follow the specified format
+
+---
+
+## Dependencies
+
+- Python 3.10+
+- Standard Python libraries
+- matplotlib (required only for plotting scalability graphs)
+
+---
+
+## Notes
+
+
